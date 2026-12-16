@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdulaziz Aka</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #090512;
+            color: white;
+        }
+
+        header {
+            background: #10091d;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #35234b;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo b {
+            color: #ffc13b;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            color: #d9cce9;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #ffc13b;
+        }
+
+        .hero {
+            min-height: 520px;
+            padding: 75px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .hero-text small {
+            color: #ffc13b;
+            letter-spacing: 3px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            margin: 18px 0;
+        }
+
+        .hero-text h1 span {
+            color: #b58cff;
+        }
+
+        .hero-text p {
+            color: #bdb2cc;
+            line-height: 1.8;
+            max-width: 550px;
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            display: block;
+            margin: auto;
+            clip-path: circle(53% at 57% 50%);
+        }
+
+        section {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            color: #aaa1bd;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #29183e, #160d25);
+            border: 1px solid #49305f;
+            border-radius: 18px;
+            padding: 28px;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: #ffc13b;
+        }
+
+        .card h3 {
+            color: #ffc13b;
+            margin-bottom: 13px;
+        }
+
+        .card p {
+            color: #c5bad8;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .statistics {
+            background: #10091d;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(145deg, #29183e, #160d25);
+            border: 1px solid #8d69bb;
+            border-radius: 18px;
+            padding: 28px 18px;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-7px);
+            border-color: #ffc13b;
+        }
+
+        .stat-box h3 {
+            color: #ffc13b;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .stat-box p {
+            color: #c5bad8;
+            font-size: 14px;
+        }
+
+        .achievement {
+            border-left: 3px solid #ffc13b;
+            padding: 18px 22px;
+            margin-bottom: 18px;
+            background: #160d25;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .achievement h3 {
+            color: #b58cff;
+            margin-bottom: 8px;
+        }
+
+        .achievement p {
+            color: #c5bad8;
+            line-height: 1.7;
+        }
+
+        .opinion {
+            background: linear-gradient(145deg, #211332, #10091d);
+            border: 1px solid #49305f;
+            border-radius: 20px;
+            padding: 35px;
+            max-width: 750px;
+            line-height: 1.9;
+            color: #ded4eb;
+        }
+
+        .opinion h3 {
+            color: #ffc13b;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px;
+            background: #10091d;
+            color: #aaa1bd;
+            border-top: 1px solid #35234b;
+        }
+
+        footer span {
+            color: #ffc13b;
+        }
+
+        @media (max-width: 800px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-text h1 {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .cards,
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 34px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            ABDULAZIZ <b>AKA</b>
+        </div>
+
+        <nav>
+            <a href="#ustoz">Ustoz</a>
+            <a href="#faoliyat">Faoliyati</a>
+            <a href="#statistika">Statistika</a>
+            <a href="#yutuqlar">Yutuqlari</a>
+            <a href="#fikrim">Fikrim</a>
+        </nav>
+    </header>
+
+    <!-- USTOZ -->
+    <section class="hero" id="ustoz">
+        <div class="hero-text">
+            <small>IT • TECHNOLOGY • EDUCATION</small>
+
+            <h1>
+                Abdulaziz <span>Yormatov</span>
+            </h1>
+
+            <p>
+                Abdulaziz Yormatov — IT va dasturlash sohasida
+                faoliyat yurituvchi mutaxassis. U zamonaviy
+                texnologiyalar, dasturiy loyihalar va jamoaviy
+                ishlar bilan shug‘ullanadi.
+            </p>
+        </div>
+
+        <div class="hero-image">
+            <img src="./Изображение ChatGPT 16 дек. 2026 г., 15_28_21.webp" alt="Abdulaziz Yormatov">
+        </div>
+    </section>
+
+    <!-- FAOLIYATI -->
+    <section id="faoliyat">
+        <h2 class="section-title">Faoliyati</h2>
+        <p class="section-subtitle">
+            IT sohasidagi faoliyati va loyihalari
+        </p>
+
+        <div class="cards">
+            <div class="card">
+                <h3>IT va dasturlash</h3>
+                <p>
+                    Zamonaviy dasturlash texnologiyalari
+                    bilan ishlash va loyihalar yaratish.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Tezcode</h3>
+                <p>
+                    Tezcode jamoasida COO — operatsion
+                    faoliyat yo‘nalishida ishlaydi.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>RAOS</h3>
+                <p>
+                    RAOS loyihasidagi texnologik
+                    ishlar bilan bog‘liq faoliyat.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>CoreMed</h3>
+                <p>
+                    Tibbiyot yo‘nalishidagi texnologik
+                    loyiha bilan bog‘liq faoliyat.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Code Review</h3>
+                <p>
+                    Dastur kodlarini tekshirish va
+                    sifatini yaxshilash jarayoni.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Jamoaviy ish</h3>
+                <p>
+                    Dasturchilar bilan hamkorlik qilish,
+                    vazifalarni rejalashtirish va bajarish.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTIKA -->
+    <section class="statistics" id="statistika">
+        <h2 class="section-title">Abdulaziz Aka statistikasi</h2>
+        <p class="section-subtitle">
+            Kasbiy faoliyati va texnologik yo‘nalishlari
+        </p>
+
+        <div class="stat-grid">
+            <div class="stat-box">
+                <h3>COO</h3>
+                <p>Tezcode'dagi lavozimi</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>RAOS</h3>
+                <p>Loyiha yo‘nalishi</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>CoreMed</h3>
+                <p>Loyiha yo‘nalishi</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>React</h3>
+                <p>Texnologik ko‘nikma</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- YUTUQLARI -->
+    <section id="yutuqlar">
+        <h2 class="section-title">Yutuqlari va tajribasi</h2>
+        <p class="section-subtitle">
+            Kasbiy tajribasi davomida bajargan ishlari
+        </p>
+
+        <div class="achievement">
+            <h3>COO — Tezcode</h3>
+            <p>
+                Tezcode jamoasida operatsion faoliyat
+                yo‘nalishida mas’uliyatli lavozimda ishlash.
+            </p>
+        </div>
+
+        <div class="achievement">
+            <h3>Code Review</h3>
+            <p>
+                Dastur kodlarini ko‘rib chiqish,
+                xatolarni aniqlash va sifatni yaxshilash.
+            </p>
+        </div>
+
+        <div class="achievement">
+            <h3>Texnologik loyihalar</h3>
+            <p>
+                RAOS va CoreMed kabi loyihalar bilan
+                bog‘liq ish tajribasi.
+            </p>
+        </div>
+    </section>
+
+    <!-- FIKRIM -->
+    <section id="fikrim">
+        <h2 class="section-title">Mening fikrim</h2>
+        <p class="section-subtitle">
+            Ustozim haqida
+        </p>
+
+        <div class="opinion">
+            Men uchun Abdulaziz aka yaxshi ustoz va
+            o‘rnak bo‘ladigan inson. Uning IT sohasidagi
+            faoliyati meni ham dasturlashni chuqurroq
+            o‘rganishga va kelajakda yaxshi mutaxassis
+            bo‘lishga ilhomlantiradi.
+
+            <h3>— Ikrom</h3>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 <span>ABDULAZIZ AKA</span> | Sayt muallifi: Ikrom</p>
+    </footer>
+
+</body>
+</html>
